@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import styles from "./Atoms.module.scss";
 
 type ButtonProps = {
@@ -7,19 +8,23 @@ type ButtonProps = {
   margin?: string;
   onClick: () => void;
   className?: string;
-  ref?: React.Ref<HTMLButtonElement>;
 };
 
-export const Button = ({ text = "Button", onClick, ref, margin }: ButtonProps) => {
-  return (
-    <button
-      type="button"
-      className={styles.styledButton}
-      style={{ margin }}
-      onClick={onClick}
-      ref={ref}
-    >
-      {text}
-    </button>
-  );
-};
+// same as checkbox ig
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ text = "Button", onClick, margin, className }, ref) => {
+    return (
+      <button
+        type="button"
+        className={`${styles.styledButton} ${className ?? ""}`}
+        style={{ margin }}
+        onClick={onClick}
+        ref={ref}
+      >
+        {text}
+      </button>
+    );
+  }
+);
+
+export default Button;

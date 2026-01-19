@@ -1,8 +1,9 @@
 "use client";
-
-import { Button } from "./atoms/Button";
-import { Note } from "./NoteList";
 import styles from "./NoteList.module.scss";
+
+import { Note } from "./NoteList";
+
+import Button from "./atoms/Button";
 
 type NoteButtonsProps = {
   note: Note;
@@ -12,7 +13,7 @@ type NoteButtonsProps = {
   setEditingId: (id: string | null) => void;
 };
 
-export const NoteButtons = ({
+const NoteButtons = ({
   note,
   notes,
   setNotes,
@@ -62,3 +63,5 @@ export const NoteButtons = ({
     </div>
   );
 };
+
+export default NoteButtons;

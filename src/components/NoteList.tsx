@@ -1,12 +1,11 @@
 "use client";
-
 import { useState, useEffect, useRef } from "react";
 import styles from "./NoteList.module.scss";
 
 import Checkbox from "./atoms/Checkbox";
 import NoteBox from "./NoteComponents/NoteBox";
-import { Button } from "./atoms/Button";
-import { NoteButtons } from "./NoteButtons";
+import Button from "./atoms/Button";
+import NoteButtons from "./NoteButtons";
 
 export type Note = {
   id: string;

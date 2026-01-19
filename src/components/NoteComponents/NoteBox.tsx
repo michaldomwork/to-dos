@@ -1,9 +1,10 @@
 "use client";
+import { useRef } from "react";
 import styles from "./NoteBox.module.scss";
+
 import NoteTitle from "./NoteTitle";
 import NoteText from "./NoteText";
 import { Note } from "../NoteList";
-import { useRef } from "react";
 
 type NoteBoxProps = {
   noteContent: Note;
@@ -42,7 +43,7 @@ const NoteBox = ({
       className={styles.noteBox}
       onFocus={onFocus}
       onBlur={handleBlur}
-      tabIndex={-1} // allows div to track focus/blur
+      tabIndex={-1} // allows div to track focus/blur otherwise they wouldn't just do dat by themselves
     >
       <NoteTitle
         value={noteContent.title}

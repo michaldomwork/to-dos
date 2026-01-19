@@ -6,9 +6,9 @@ type CheckboxProps = {
   checked: boolean;
   onChange: (checked: boolean) => void;
   className?: string;
-  ref?: React.Ref<HTMLInputElement>;
 };
 
+// ref is only passed thru forwardRef and <HTMLInputElement> is its type here
 const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
   ({ checked, onChange }, ref) => {
     return (

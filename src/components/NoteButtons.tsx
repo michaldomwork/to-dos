@@ -25,19 +25,19 @@ const NoteButtons = ({
   };
 
   const moveUp = () => {
-    const idx = notes.findIndex((n) => n.id === note.id);
-    if (idx > 0) {
+    const i = notes.findIndex((n) => n.id === note.id);
+    if (i > 0) {
       const newNotes = [...notes];
-      [newNotes[idx - 1], newNotes[idx]] = [newNotes[idx], newNotes[idx - 1]];
+      [newNotes[i - 1], newNotes[i]] = [newNotes[i], newNotes[i - 1]];
       setNotes(newNotes);
     }
   };
 
   const moveDown = () => {
-    const idx = notes.findIndex((n) => n.id === note.id);
-    if (idx < notes.length - 1) {
+    const i = notes.findIndex((n) => n.id === note.id);
+    if (i < notes.length - 1) {
       const newNotes = [...notes];
-      [newNotes[idx + 1], newNotes[idx]] = [newNotes[idx], newNotes[idx + 1]];
+      [newNotes[i + 1], newNotes[i]] = [newNotes[i], newNotes[i + 1]];
       setNotes(newNotes);
     }
   };

@@ -1,8 +1,8 @@
-import NoteList from "@/components/NoteList";
+import AllNotes from "@/components/AllNotes";
 
 const Home = () => {
   return (
-      <NoteList />
+      <AllNotes />
   );
 }
 

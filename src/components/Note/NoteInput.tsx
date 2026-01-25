@@ -1,33 +1,33 @@
 import { CSSProperties } from "react";
-import styles from "./NoteContent.module.scss";
+import styles from "./Note.module.scss";
 
-type NoteTitleProps = {
+type NoteInputProps = {
   value: string;
-  onChange: (value: string) => void;
   editable?: boolean;
   bold?: boolean;
   highlightOnHover?: boolean;
   maxLength?: number;
   margin?: string;
+  placeholder?: string;
   className?: string;
   fontSize?: string;
-  onFocus?: () => void;
-  onBlur?: () => void;
+  field: "title" | "subtitle";
+  onChange: (field: "title" | "subtitle", value: string) => void;
 };
 
-const NoteTitle = ({
+const NoteInput = ({
   value,
-  onChange,
   editable = true,
   maxLength,
   margin,
   bold,
   highlightOnHover,
+  placeholder,
   className = "",
   fontSize,
-  onFocus,
-  onBlur,
-}: NoteTitleProps) => {
+  field, 
+  onChange,
+}: NoteInputProps) => {
   const dynamicStyles = {
     "--margin": margin || "-1px",
     "--font-weight": bold ? "bold" : "normal",
@@ -49,13 +49,18 @@ const NoteTitle = ({
       style={dynamicStyles}
       type="text"
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      onChange={(e) => {
+        let next = e.target.value;
+
+        if (maxLength !== undefined && next.length > maxLength) {
+          next = next.slice(0, maxLength)
+        }
+        onChange(field, e.target.value)}}
       maxLength={maxLength}
       disabled={!editable}
-      onFocus={onFocus}
-      onBlur={onBlur}
     />
   );
 };
 
-export default NoteTitle;
+export default NoteInput;

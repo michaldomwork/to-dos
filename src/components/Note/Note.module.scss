@@ -1,0 +1,103 @@
+.noteContent {
+  display: block;
+  box-sizing: border-box;
+
+  margin-top: 10px;
+  padding: 10px;
+
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+
+  font-size: var(--font-size, 24px);
+  font-weight: var(--font-weight, normal);
+  word-break: break-word;
+  white-space: pre-wrap;
+  overflow: hidden;
+  resize: none;
+
+  color: #eee0ca;
+
+  background-color: transparent;
+  border: 2px solid #eee0ca;
+  border-radius: 10px;
+
+  cursor: var(--cursor, default);
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #cfcb52;
+  }
+}
+
+.highlight:hover {
+  color: #cfcb52;
+  background-color: #1b1717e3;
+  border-color: #cfcb52;
+  z-index: 3;
+}
+
+.note {
+  display: block;
+
+  margin: 0px 5px 10px 5px;
+  width: auto;
+}
+
+.noteWrapper {
+  display: flex;
+  flex-direction: column;
+  
+  margin: 10px;
+  
+  background-color: #25181d;
+  border: 3px solid #eee0ca;
+  border-radius: 5px;
+  
+  position: relative;
+  
+  overflow-y: auto;
+
+  box-shadow:
+    0 6px 14px #00000059,
+    inset 0 1px 0 #ffffff0a;
+
+  &:hover {
+    background-color: #1d1317;
+    border-color: #cfcb52;
+    box-shadow:
+      0 10px 26px #00000073,
+      inset 0 1px 0 #ffffff0f;
+    transform: translateY(-3px);
+    transition: all 0.2s ease-in-out;
+  }
+
+  &:focus-within {
+    border-color: #cfcb52;
+    box-shadow:
+      0 0 0 3px #cfcb5280,
+      0 10px 30px #00000080;
+  }
+
+  &.beingEdited {
+    flex-basis: 99%;
+    z-index: 5;
+
+    background-color: #1d1317;
+    border-color: #cfcb52;
+    border-radius: 10px;
+
+    box-shadow:
+      0 14px 40px #00000099,
+      inset 0 1px 0 #ffffff14;
+
+    transform: none;
+  }
+}
+
+.dragging {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+  box-shadow: none;
+}

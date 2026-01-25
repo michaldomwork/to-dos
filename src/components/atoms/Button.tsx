@@ -3,28 +3,26 @@
 import React from "react";
 import styles from "./Atoms.module.scss";
 
-type ButtonProps = {
+export type ButtonProps = {
   text?: string;
   margin?: string;
-  onClick: () => void;
+  width?: string;
+  position?: React.CSSProperties["position"];
   className?: string;
-};
+} & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
-// same as checkbox ig
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ text = "Button", onClick, margin, className }, ref) => {
+const Button = 
+  ({ text = "Button", className, margin, width, style, position, ...rest }: ButtonProps) => {
     return (
       <button
         type="button"
         className={`${styles.styledButton} ${className ?? ""}`}
-        style={{ margin }}
-        onClick={onClick}
-        ref={ref}
+        style={{ margin, width, position, ...style }}
+        {...rest}
       >
         {text}
       </button>
     );
-  }
-);
+  };
 
 export default Button;

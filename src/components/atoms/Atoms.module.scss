@@ -7,11 +7,11 @@
   color: #eee0ca;
   font-size: 20px;
 
-  width: 100%;
+  width: var(--width, auto);
   margin: var(--margin, -1px);
   padding: 10px;
 
-  position: sticky;
+  position: var(--position, static);
   bottom: 0;
 
   transition: all 0.2s ease;
@@ -38,7 +38,7 @@
   width: 36px;
   height: 36px;
 
-  margin: var(--margin, 18px 12px);
+  margin: var(--margin, 6px 4px);
 
   border: 2px solid #eee0ca;
   border-radius: 10px;

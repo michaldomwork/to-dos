@@ -1,0 +1,43 @@
+.topMenuContainer {
+  display: flex;
+  justify-content: center;
+  
+  padding: 3px;
+  gap: 3px;
+  
+  font-size: 18px;
+  
+  cursor: default;
+}
+
+.topMenuItem {  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+  color: #e6d9c6e6;
+  
+  padding: 10px;
+  
+  border: 1px solid #e6d9c6e6;
+  background-color: #131212cc;
+  border-radius: 10px;
+  flex: 1;
+
+  &:hover {
+    color: #f3dc5ce6;
+  }
+
+  &.active {
+    color: #f3dc5ce6;
+
+    background-color: #0c0b0bcc;
+    border: 2px solid #f3dc5ce6; 
+    text-decoration: none;
+  }
+  &.small {
+    flex: 0 0 auto;
+    width: 70px;
+  }
+}

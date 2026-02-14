@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import styles from "./Note.module.scss";
+import styles from "./NoteContent.module.scss";
 
 type NoteInputProps = {
   value: string;
@@ -25,7 +25,7 @@ const NoteInput = ({
   placeholder,
   className = "",
   fontSize,
-  field, 
+  field,
   onChange,
 }: NoteInputProps) => {
   const dynamicStyles = {
@@ -51,12 +51,11 @@ const NoteInput = ({
       value={value}
       placeholder={placeholder}
       onChange={(e) => {
-        let next = e.target.value;
-
-        if (maxLength !== undefined && next.length > maxLength) {
-          next = next.slice(0, maxLength)
-        }
-        onChange(field, e.target.value)}}
+        onChange(
+          field,
+          maxLength ? e.target.value.slice(0, maxLength) : e.target.value,
+        );
+      }}
       maxLength={maxLength}
       disabled={!editable}
     />

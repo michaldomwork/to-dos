@@ -1,7 +1,9 @@
 .allNotes {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(3, 1fr);
+
+  padding: 30px;
+  gap: 25px;
 
   width: auto;
   overflow: hidden;
@@ -12,7 +14,7 @@
   max-width: 800px;
   max-height: 90vh;
 
-  background-color: #1d1317;
+  background-color: #110e0f;
   border-color: #cfcb52;
   border-radius: 10px;
 

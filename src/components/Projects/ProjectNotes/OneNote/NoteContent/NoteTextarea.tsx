@@ -1,5 +1,5 @@
 import { CSSProperties, useEffect, useRef } from "react";
-import styles from "./Note.module.scss";
+import styles from "./NoteContent.module.scss";
 
 type NoteTextareaProps = {
   value: string;

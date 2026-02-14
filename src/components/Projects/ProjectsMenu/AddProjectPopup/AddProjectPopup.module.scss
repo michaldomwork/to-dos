@@ -1,0 +1,75 @@
+.Overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  height: 80vh;
+  width: auto;
+}
+
+.AddProjectPopupBox {
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+  gap: 16px;
+  
+  width: 1000px;
+
+  background-color: #110e0f;
+  border: 3px solid #e2df88;
+  border-radius: 10px;
+
+  box-shadow:
+    0 10px 30px #00000080,
+    inset 0 1px 0 #ffffff0f;
+
+  transition: all 0.25s ease-in-out;
+
+  &:hover {
+    background-color: #1d1317;
+    border-color: #c4c04b;
+
+    box-shadow:
+      0 14px 40px #00000099,
+      inset 0 1px 0 #ffffff14;
+  }
+
+  &:focus-within {
+    border-color: #cfcb52;
+
+    box-shadow:
+      0 0 0 3px #cfcb5280,
+      0 14px 40px #00000099;
+  }
+}
+
+.projectNameInput {
+  padding: 10px;
+
+  height: auto;
+  width: auto;
+
+  font-size: 36px;
+  overflow: hidden;
+  resize: none;
+
+  color: #eee0ca;
+
+  background-color: #312027;
+  border: 2px solid #eee0ca;
+  border-radius: 10px;
+
+  cursor: var(--cursor, default);
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #cfcb52;
+  }
+
+  &:hover {
+    color: #cfcb52;
+    background-color: #1b1717e3;
+    border-color: #cfcb52;
+  }
+}

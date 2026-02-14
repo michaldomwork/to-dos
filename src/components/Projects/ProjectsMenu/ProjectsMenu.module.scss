@@ -1,0 +1,141 @@
+.projectMenuContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background-color: #110e0f;
+  border: 1px solid #e2df88;
+  border-radius: 0 10px 10px 0;
+
+  position: fixed;
+  top: 50%;
+  left: 0;
+
+  overflow: hidden;
+  z-index: 2;
+
+  transform: translateY(-50%);
+  transition:
+    width 0.3s ease-in,
+    height 0.3s ease-in;
+
+  &.collapsed {
+    width: 20px;
+    height: 300px;
+
+    &:hover {
+      background-color: #1d1317;
+      border-color: #c4c04b;
+    }
+  }
+
+  &.expanded {
+    width: 25vw;
+    height: 80vh;
+    gap: 10px;
+    padding: 10px;
+    overflow-y: auto;
+
+    &:hover {
+      background-color: #1d1317;
+      border-color: #c4c04b;
+    }
+  }
+}
+
+.collapsedLabel {
+  writing-mode: vertical-rl;
+  color: #e2df88;
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+
+  position: fixed;
+  top: 38%;
+  left: 0;
+
+  transform: rotate(180deg);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.menuContent {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  gap: 10px;
+}
+
+.projectRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  padding: 12px;
+
+  background-color: #110e0f;
+  border: 3px solid #e2df88;
+  border-radius: 5px;
+  color: #e2df88;
+  cursor: pointer;
+  gap: 8px;
+
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: #1d1317;
+    border-color: #c4c04b;
+    box-shadow:
+      0 6px 14px #00000059,
+      inset 0 1px 0 #ffffff0a;
+    transform: translateY(-2px);
+  }
+
+  // &:nth-child(even) {
+  //   border-color: #a0dae9;
+  // }
+
+  // &:nth-child(even):hover {
+  //   border-color: #599ddd;
+  // }
+
+  &.active {
+    border-color: #cfcb52;
+    font-weight: bold;
+    background-color: #3d2931;
+  }
+
+  button {
+    color: #e2df88;
+    font-size: 14px;
+
+    padding: 2px 6px;
+
+    border: none;
+    background: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    &:hover {
+      color: #cfcb52;
+      background-color: #1d1317;
+      border: 1px solid #cfcb52;
+    }
+  }
+
+  &:nth-child(1) {
+    justify-content: center;
+    font-weight: bold;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 1;
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import styles from "./Atoms.module.scss";
+import styles from "./Button.module.scss";
 
 export type ButtonProps = {
   text?: string;
@@ -12,7 +12,7 @@ export type ButtonProps = {
 } & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 const Button = 
-  ({ text = "Button", className, margin, width, style, position, ...rest }: ButtonProps) => {
+  ({ className, margin, width, style, position, children, ...rest }: ButtonProps) => {
     return (
       <button
         type="button"
@@ -20,7 +20,7 @@ const Button =
         style={{ margin, width, position, ...style }}
         {...rest}
       >
-        {text}
+        {children}
       </button>
     );
   };

@@ -1,5 +1,5 @@
 "use client";
-import styles from "./Atoms.module.scss";
+import styles from "./Checkbox.module.scss";
 
 type CheckboxProps = {
   checked: boolean;
